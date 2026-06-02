@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ШІ Колоризація</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <div class="container">
+        <header>
+            <h1>ШІ Колоризація Зображень</h1>
+            <p>Проект з дисципліни "Проектування систем глибинного навчання"</p>
+        </header>
+
+        <div class="controls">
+            <input type="file" id="fileInput" accept="image/*">
+            <button id="colorizeBtn" disabled>Колоризувати</button>
+            <button id="downloadBtn" style="display: none;">Завантажити</button>
+        </div>
+
+       <div class="preview-area" style="display: flex; justify-content: center;">
+            <div class="image-box" id="mainBox" style="width: 100%; max-width: 800px;">
+                <h3 id="boxTitle">Завантажте фото</h3>
+                <div class="placeholder" id="placeholderText">Оберіть Ч/Б фото для колоризації</div>
+                
+                <div id="loader" class="loader" style="display: none; margin-top: 40px;"></div>
+                
+                <img id="previewImg" src="" alt="Прев'ю" style="display: none; max-height: 50vh;">
+
+                <div class="comparison-container" id="compContainer" style="display: none;">
+                    <img id="resultImg" src="" alt="Колір (Результат)">
+                    <img id="originalImg" src="" alt="Ч/Б (Оригінал)">
+                    <input type="range" min="0" max="100" value="50" id="slider" class="compare-slider">
+                    <div class="slider-line" id="sliderLine"></div>
+                    <div class="slider-button" id="sliderBtn"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
